@@ -16,8 +16,11 @@ from rental_summary;
 
 CREATE TEMPORARY TABLE payment_summary AS
 SELECT r.customer_id, SUM(p.amount) AS total_paid
-FROM rental_summary AS r
-JOIN payment AS p ON r.customer_id = p.customer_id
+FROM rental_summary AS rs
+JOIN rental AS r 
+ON rs.customer_id = r.customer_id
+JOIN payment AS p 
+ON r.rental_id = p.rental_id
 GROUP BY r.customer_id;
 
 
