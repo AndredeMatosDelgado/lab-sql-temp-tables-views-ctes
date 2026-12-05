@@ -2,7 +2,7 @@ USE sakila;
 
 -- 1.
 CREATE VIEW rental_summary AS
-SELECT c.customer_id,c.first_name,c.last_name,c.email,COUNT(r.rental_id) AS rental_count
+SELECT c.customer_id,CONCAT(c.first_name," ",c.last_name) AS customer_name,c.email,COUNT(r.rental_id) AS rental_count
 FROM customer AS c
 JOIN rental AS r
 ON c.customer_id = r.customer_id
@@ -25,12 +25,12 @@ GROUP BY r.customer_id;
 
 
 SELECT *
-from total_paid;
+from payment_summary;
 
 -- 3.
 
 WITH rental_and_payments AS(
-SELECT CONCAT(rs.first_name," ",rs.last_name) AS customer_name, rs.email, rs.rental_count, ps.total_paid
+SELECT rs.customer_name, rs.email, rs.rental_count, ps.total_paid
 FROM rental_summary AS rs
 JOIN payment_summary AS ps
 ON rs.customer_id = ps.customer_id)
